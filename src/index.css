@@ -118,9 +118,9 @@ body {
 }
 
 .btn-primary {
-  background: #ef4444;
+  background: #ff1a1a;
   color: #fff;
-  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+  box-shadow: 0 4px 14px rgba(255, 26, 26, 0.35);
 }
 
 .btn-primary:hover {
