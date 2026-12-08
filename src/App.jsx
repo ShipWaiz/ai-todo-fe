@@ -399,7 +399,7 @@ export default function App() {
         ) : filteredTodos.length === 0 ? (
           <div className="empty-state">
             <Compass size={36} style={{ marginBottom: '12px', opacity: 0.5 }} />
-            <p>No tasks found in this view.</p>
+            <p>{search ? \`No tasks match "${search}"\` : "No tasks found in this view."}</p>
             <p style={{ fontSize: '0.8rem', marginTop: '6px' }}>
               Add a new task above or use <strong>AI Breakdown</strong> to turn a big goal into subtasks!
             </p>
