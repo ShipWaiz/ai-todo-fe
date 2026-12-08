@@ -150,6 +150,13 @@ body {
   box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
 }
 
+.btn-ai-green {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  font-weight: 700;
+}
+
 .btn-ai:hover {
   filter: brightness(1.1);
   transform: translateY(-1px);

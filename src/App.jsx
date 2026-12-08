@@ -318,7 +318,7 @@ export default function App() {
             </button>
             <button
               type="button"
-              className="btn btn-ai"
+              className="btn btn-ai-green"
               onClick={() => setShowBreakdown(true)}
             >
               <Sparkles size={16} /> AI Breakdown
