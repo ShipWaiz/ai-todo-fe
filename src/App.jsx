@@ -18,6 +18,7 @@ import {
 
 export default function App() {
   const [todos, setTodos] = useState([]);
+  const [highPriorityCount, setHighPriorityCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [newText, setNewText] = useState('');
   const [newPriority, setNewPriority] = useState('medium');
@@ -52,8 +53,21 @@ export default function App() {
 
   const API_BASE = apiUrl.trim().replace(/\/$/, '');
 
+  const fetchHighPriorityCount = async () => {
+    try {
+      const res = await fetch(`${API_BASE}/api/todos/high-priority-count`);
+      const data = await res.json();
+      if (data.success) {
+        setHighPriorityCount(data.count);
+      }
+    } catch (err) {
+      console.error('Error fetching high priority count:', err);
+    }
+  };
+
   useEffect(() => {
     fetchTodos();
+    fetchHighPriorityCount();
   }, [apiUrl]);
 
   const fetchTodos = async () => {
@@ -392,6 +406,9 @@ export default function App() {
         />
       </div>
 
+      <div className="high-priority-counter" style={{ marginBottom: '16px', fontWeight: 600, color: '#f87171' }}>
+        High priority open: {highPriorityCount}
+      </div>
       {/* Task List */}
       <main className="task-list">
         {loading ? (
