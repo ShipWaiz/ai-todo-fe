@@ -27,6 +27,7 @@ export default function App() {
 
   // AI Daily Briefing
   const [briefing, setBriefing] = useState('');
+  const [briefingLoading, setBriefingLoading] = useState(false);
   const [isClearing, setIsClearing] = useState(false);
 
   // AI Breakdown Modal
