@@ -123,6 +123,12 @@ export default function App() {
     }
   };
 
+  const handleClearCompleted = () => {
+    setTodos(todos.filter(t => !t.completed));
+  };
+
+
+
   // AI Feature: Smart Breakdown
   const handleAIBreakdown = async () => {
     if (!goal.trim()) return;
@@ -380,6 +386,14 @@ export default function App() {
           >
             Completed ({completedCount})
           </button>
+          {completedCount > 0 && (
+            <button
+              className="btn btn-secondary"
+              onClick={handleClearCompleted}
+            >
+              Clear completed
+            </button>
+          )}
         </div>
 
         <input
