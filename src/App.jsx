@@ -116,14 +116,25 @@ export default function App() {
       const res = await fetch(`${API_BASE}/api/todos/${id}`, { method: 'DELETE' });
       const data = await res.json();
       if (data.success) {
-        setTodos(todos.filter(t => t.id !== id));
+        setTodos(prevTodos => prevTodos.filter(t => t.id !== id));
       }
     } catch (err) {
       console.error('Error deleting todo:', err);
     }
   };
 
+  const handleClearCompleted = async () => {
+    const completedTaskIds = todos
+      .filter(t => t.completed)
+      .map(t => t.id);
+
+    for (const id of completedTaskIds) {
+      await handleDelete(id);
+    }
+  };
+
   // AI Feature: Smart Breakdown
+
   const handleAIBreakdown = async () => {
     if (!goal.trim()) return;
     try {
@@ -380,6 +391,14 @@ export default function App() {
           >
             Completed ({completedCount})
           </button>
+          {completedCount > 0 && (
+            <button
+              className="filter-btn"
+              onClick={handleClearCompleted}
+            >
+              Clear completed
+            </button>
+          )}
         </div>
 
         <input
