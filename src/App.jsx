@@ -383,10 +383,12 @@ export default function App() {
         </div>
 
         <input
+          id="task-search"
           type="text"
           className="input-text"
           style={{ width: '220px', padding: '6px 12px', fontSize: '0.85rem' }}
           placeholder="Search tasks..."
+          aria-label="Search tasks..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -399,7 +401,7 @@ export default function App() {
         ) : filteredTodos.length === 0 ? (
           <div className="empty-state">
             <Compass size={36} style={{ marginBottom: '12px', opacity: 0.5 }} />
-            <p>{search ? \`No tasks match "${search}"\` : "No tasks found in this view."}</p>
+            <p>{search ? `No tasks match "${search}"` : "No tasks found in this view."}</p>
             <p style={{ fontSize: '0.8rem', marginTop: '6px' }}>
               Add a new task above or use <strong>AI Breakdown</strong> to turn a big goal into subtasks!
             </p>
