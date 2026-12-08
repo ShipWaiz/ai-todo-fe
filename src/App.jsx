@@ -27,7 +27,7 @@ export default function App() {
 
   // AI Daily Briefing
   const [briefing, setBriefing] = useState('');
-  const [briefingLoading, setBriefingLoading] = useState(false);
+  const [isClearing, setIsClearing] = useState(false);
 
   // AI Breakdown Modal
   const [showBreakdown, setShowBreakdown] = useState(false);
@@ -124,12 +124,17 @@ export default function App() {
   };
 
   const handleClearCompleted = async () => {
-    const completedTaskIds = todos
-      .filter(t => t.completed)
-      .map(t => t.id);
+    const completedTasks = todos.filter(t => t.completed);
+    if (completedTasks.length === 0) return;
 
-    for (const id of completedTaskIds) {
-      await handleDelete(id);
+    setIsClearing(true);
+    setTodos(prevTodos => prevTodos.filter(t => !t.completed));
+
+    try {
+      const ids = completedTasks.map(t => t.id);
+      await Promise.all(ids.map(id => handleDelete(id)));
+    } finally {
+      setIsClearing(false);
     }
   };
 
@@ -395,8 +400,9 @@ export default function App() {
             <button
               className="filter-btn"
               onClick={handleClearCompleted}
+              disabled={isClearing}
             >
-              Clear completed
+              {isClearing ? 'Clearing...' : 'Clear completed'}
             </button>
           )}
         </div>
